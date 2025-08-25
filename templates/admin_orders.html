@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Manage Orders - Admin{% endblock %}
+
+{% block content %}
+<h2>Manage Orders</h2>
+
+{% if orders %}
+  {% for order in orders %}
+    <div class="card mb-3">
+      <div class="card-header">
+        Order #{{ order['id'] }} - {{ order['status'] }}
+        <span class="float-end">Placed on {{ order['created_at'] }}</span>
+      </div>
+      <div class="card-body">
+        <p><strong>Customer:</strong> {{ order['user_name'] }} ({{ order['user_email'] }})</p>
+        <p><strong>Delivery Address:</strong> {{ order['address'] }}</p>
+        <p><strong>Total:</strong> ${{ order['total'] }}</p>
+
+        <h6>Items:</h6>
+        <ul>
+          {% for item in order['items'] %}
+            <li>{{ item['name'] }} (x{{ item['quantity'] }}) - ${{ item['price'] }}</li>
+          {% endfor %}
+        </ul>
+
+        <form method="post" action="{{ url_for('update_order', order_id=order['id']) }}" class="mt-2">
+          <div class="input-group w-50">
+            <select name="status" class="form-select">
+              <option value="Pending" {% if order['status'] == 'Pending' %}selected{% endif %}>Pending</option>
+              <option value="Shipped" {% if order['status'] == 'Shipped' %}selected{% endif %}>Shipped</option>
+              <option value="Delivered" {% if order['status'] == 'Delivered' %}selected{% endif %}>Delivered</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Update</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  {% endfor %}
+{% else %}
+  <p>No orders available.</p>
+{% endif %}
+{% endblock %}

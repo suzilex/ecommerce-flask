@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h3>{{ "Edit" if mode == "edit" else "New" }} Product</h3>
+  <form method="post">
+    <div class="mb-3">
+      <label>Name</label>
+      <input type="text" class="form-control" name="name" value="{{ p.name if p else '' }}" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Description</label>
+      <textarea class="form-control" name="description" required>{{ p.description if p else '' }}</textarea>
+    </div>
+
+    <div class="mb-3">
+      <label>Price</label>
+      <input type="number" class="form-control" step="0.01" name="price" value="{{ p.price if p else '' }}" required>
+    </div>
+
+    <div class="mb-3">
+      <label>Stock</label>
+      <input type="number" class="form-control" name="stock" value="{{ p.stock if p else 0 }}" required>
+    </div>
+
+    
+    <div class="mb-3">
+      <label>Image URL</label>
+      <input type="text" class="form-control" name="image" value="{{ p.image if p else '' }}" placeholder="https://example.com/img.jpg">
+    </div>
+    <!-- ✅ done -->
+
+    <button class="btn btn-primary">Save</button>
+    <a href="{{ url_for('admin_products') }}" class="btn btn-secondary">Cancel</a>
+  </form>
+</div>
+{% endblock %}

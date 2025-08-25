@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ product['name'] }} - E-Commerce{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-5">
+    {% if product['image'] %}
+      <img src="{{ url_for('static', filename='uploads/' ~ product['image']) }}" 
+           alt="{{ product['name'] }}" class="img-fluid rounded">
+    {% else %}
+      <img src="https://via.placeholder.com/400x300?text=No+Image" class="img-fluid rounded">
+    {% endif %}
+  </div>
+  <div class="col-md-7">
+    <h2>{{ product['name'] }}</h2>
+    <p>{{ product['description'] }}</p>
+    <h4>₹{{ product['price'] }}</h4>
+    <p><strong>Stock:</strong> {{ product['stock'] }}</p>
+
+    {% if session.get('role') == 'user' %}
+      {% if product['stock'] > 0 %}
+        <form method="post" action="{{ url_for('add_to_cart', product_id=product['id']) }}">
+          <div class="input-group mb-3 w-50">
+            <input type="number" name="quantity" value="1" min="1" max="{{ product['stock'] }}" class="form-control">
+            <button type="submit" class="btn btn-success">Add to Cart</button>
+          </div>
+        </form>
+      {% else %}
+        <p class="text-danger">Out of stock</p>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+

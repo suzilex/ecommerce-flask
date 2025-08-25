@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}My Orders - E-Commerce{% endblock %}
+
+{% block content %}
+<h2>My Orders</h2>
+
+{% if orders %}
+  {% for order in orders %}
+    <div class="card mb-3">
+      <div class="card-header">
+        Order #{{ order['id'] }} - {{ order['status'] }} 
+        <span class="float-end">Placed on {{ order['created_at'] }}</span>
+      </div>
+      <div class="card-body">
+        <p><strong>Delivery Address:</strong> {{ order['address'] }}</p>
+        <p><strong>Total:</strong> ₹{{ order['total'] }}</p>
+        <h6>Items:</h6>
+        <ul>
+          {% for item in order['items'] %}
+            <li>{{ item['name'] }} (x{{ item['quantity'] }}) - ₹{{ item['price'] }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  {% endfor %}
+
+  <!-- Pagination -->
+  <nav aria-label="Orders pagination">
+    <ul class="pagination">
+      {% if page > 1 %}
+        <li class="page-item">
+          <a class="page-link" href="{{ url_for('my_orders', page=page-1) }}">Previous</a>
+        </li>
+      {% endif %}
+      <li class="page-item disabled"><a class="page-link">Page {{ page }}</a></li>
+      {% if has_next %}
+        <li class="page-item">
+          <a class="page-link" href="{{ url_for('my_orders', page=page+1) }}">Next</a>
+        </li>
+      {% endif %}
+    </ul>
+  </nav>
+
+{% else %}
+  <p>You have no past orders.</p>
+{% endif %}
+{% endblock %}
